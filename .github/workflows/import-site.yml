@@ -1,0 +1,30 @@
+name: Import per se lab. website
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-site.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.event.before == '14a1b3a4c57413a885aeb00f068812260c0f832c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and unpack the original site into docs
+        run: |
+          set -euo pipefail
+          echo '2df6738d275060139fcfa3fef08a6828c7c7ae6381e7f93acda95dbda1e39e83  perse-lab-github-pages.zip' | sha256sum -c -
+          mkdir docs
+          unzip -q perse-lab-github-pages.zip -d docs
+          test -f docs/.nojekyll
+          test -s docs/index.html
+          test "$(find docs -name index.html | wc -l)" -eq 18
+          test "$(find docs/assets -type f | wc -l)" -eq 40
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs
+          git rm -- perse-lab-github-pages.zip
+          git commit -m 'Publish per se lab. pages, photos and styles in docs'
+          git push origin HEAD:main
