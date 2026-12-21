@@ -1,0 +1,7 @@
+/* Two English families, with one shared Korean family for every text role. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Noto+Sans+KR:wght@400..800&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap');
+
+:root{
+  --font-sans:'Manrope','Noto Sans KR',sans-serif;
+  --font-editorial:'Source Serif 4','Noto Sans KR',serif;
+}
